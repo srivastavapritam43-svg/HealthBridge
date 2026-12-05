@@ -24,8 +24,14 @@ public class MedicineApiServer {
 
         engine = new MedicineSearchEngine(args[0], args[1]);
 
+        String portValue = System.getenv("PORT");
+
+        int port = (portValue == null || portValue.isBlank())
+            ? 8081
+            : Integer.parseInt(portValue);
+
         HttpServer server = HttpServer.create(
-            new InetSocketAddress("localhost", 8081), 0
+            new InetSocketAddress("0.0.0.0", port), 0
         );
 
         server.createContext("/api/health", exchange -> {
@@ -71,6 +77,7 @@ public class MedicineApiServer {
                 List<String> results = engine.search(query, 20);
 
                 StringBuilder json = new StringBuilder();
+
                 json.append("{\"query\":\"")
                     .append(escapeJson(query))
                     .append("\",\"totalResults\":")
@@ -104,31 +111,44 @@ public class MedicineApiServer {
 
         System.out.println("====================================");
         System.out.println("HealthBridge Medicine API Started");
-        System.out.println("API Port: 8081");
-        System.out.println("Health: http://localhost:8081/api/health");
+        System.out.println("API Port: " + port);
+        System.out.println("Health: http://localhost:" + port + "/api/health");
         System.out.println("====================================");
     }
 
     private static void addCors(HttpExchange exchange) {
-        exchange.getResponseHeaders().set(
-            "Access-Control-Allow-Origin", "http://localhost:5173"
-        );
+
+        String origin = exchange.getRequestHeaders()
+            .getFirst("Origin");
+
+        if ("http://localhost:5173".equals(origin)
+            || "https://health-bridge-omega-five.vercel.app".equals(origin)) {
+
+            exchange.getResponseHeaders().set(
+                "Access-Control-Allow-Origin", origin
+            );
+
+            exchange.getResponseHeaders().set("Vary", "Origin");
+        }
+
         exchange.getResponseHeaders().set(
             "Access-Control-Allow-Methods", "GET, OPTIONS"
         );
+
         exchange.getResponseHeaders().set(
             "Access-Control-Allow-Headers", "Content-Type"
         );
     }
 
-    private static String getQueryParameter(String rawQuery, String key)
-            throws Exception {
+    private static String getQueryParameter(
+            String rawQuery, String key) throws Exception {
 
         if (rawQuery == null) {
             return null;
         }
 
         for (String parameter : rawQuery.split("&")) {
+
             String[] parts = parameter.split("=", 2);
 
             String name = URLDecoder.decode(
@@ -146,18 +166,23 @@ public class MedicineApiServer {
     }
 
     private static String escapeJson(String value) {
+
         StringBuilder escaped = new StringBuilder();
 
         for (char c : value.toCharArray()) {
+
             switch (c) {
                 case '"': escaped.append("\\\""); break;
                 case '\\': escaped.append("\\\\"); break;
                 case '\n': escaped.append("\\n"); break;
                 case '\r': escaped.append("\\r"); break;
                 case '\t': escaped.append("\\t"); break;
+
                 default:
                     if (c < 32) {
-                        escaped.append(String.format("\\u%04x", (int) c));
+                        escaped.append(
+                            String.format("\\u%04x", (int) c)
+                        );
                     } else {
                         escaped.append(c);
                     }
