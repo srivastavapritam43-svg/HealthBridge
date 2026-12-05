@@ -57,8 +57,13 @@ function MedicineFinder() {
     setMedicineSearched(true);
 
     try {
+      const apiBaseUrl = (
+        import.meta.env.VITE_MEDICINE_API_URL ||
+        "https://healthbridge-medicine-api.onrender.com"
+      ).replace(/\/+$/, "");
+
       const response = await fetch(
-        `http://localhost:8081/api/medicines?query=${encodeURIComponent(
+        `${apiBaseUrl}/api/medicines?query=${encodeURIComponent(
           medicine.trim()
         )}`
       );
