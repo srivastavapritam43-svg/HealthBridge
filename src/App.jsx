@@ -9,6 +9,7 @@ import DoctorFinder from "./pages/DoctorFinder";
 import MedicineFinder from "./pages/MedicineFinder";
 import SocialWorker from "./pages/SocialWorker";
 import FacilityFinder from "./pages/FacilityFinder";
+import AIHealthAssistant from "./pages/ai/AIHealthAssistant";
 
 import AdminSocialWorkers from "./pages/AdminSocialWorkers";
 import AdminDoctors from "./pages/AdminDoctors";
@@ -880,6 +881,13 @@ function App() {
       page: "facility",
       icon: "🏥",
     },
+    {
+      title: "AI Health Assistant",
+      description:
+        "Describe your health concerns and explore healthcare support.",
+      page: "ai-assistant",
+      icon: "🤖",
+    },
   ];
 
   if (authLoading) {
@@ -1052,6 +1060,20 @@ function App() {
           ← Back to Home
         </button>
         <FacilityFinder />
+      </div>
+    );
+  }
+
+  if (currentPage === "ai-assistant") {
+    return (
+      <div className="website">
+        <button
+          className="login-btn"
+          onClick={() => setCurrentPage("home")}
+        >
+          ← Back to Home
+        </button>
+        <AIHealthAssistant />
       </div>
     );
   }

@@ -1,0 +1,148 @@
+
+.symptom-assessment {
+  width: 100%;
+  max-width: 650px;
+  margin: 20px auto;
+  padding: 22px;
+  border: 1px solid #e8e1f0;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #21152d;
+  box-sizing: border-box;
+  box-shadow: 0 5px 20px rgba(40, 20, 60, 0.06);
+}
+
+.assessment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.assessment-header h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+}
+
+.assessment-header button {
+  border: 1px solid #e5dbea;
+  background: #ffffff;
+  color: #6e537e;
+  border-radius: 9px;
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.assessment-question p {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 18px;
+}
+
+.assessment-question textarea {
+  display: block;
+  width: 100%;
+  min-height: 100px;
+  padding: 13px;
+  border: 1px solid #ddd2e7;
+  border-radius: 12px;
+  resize: vertical;
+  font: inherit;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.assessment-question textarea:focus {
+  border-color: #963bea;
+  box-shadow: 0 0 0 3px rgba(150, 59, 234, 0.1);
+}
+
+.assessment-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 22px;
+}
+
+.assessment-options button {
+  padding: 11px 18px;
+  border: 1px solid #dfd2eb;
+  border-radius: 12px;
+  background: #ffffff;
+  color: #513665;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.assessment-options button:hover {
+  border-color: #963bea;
+}
+
+.assessment-options button.selected {
+  background: #963bea;
+  color: #ffffff;
+  border-color: #963bea;
+}
+
+.assessment-next {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  padding: 13px 18px;
+  border: none;
+  border-radius: 11px;
+  background: #963bea;
+  color: #ffffff;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.assessment-next:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.assessment-complete {
+  padding: 18px;
+  border-radius: 12px;
+  background: #f8f3fc;
+}
+
+.assessment-complete h3 {
+  margin-top: 0;
+  color: #67328d;
+}
+
+.assessment-complete pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: inherit;
+  line-height: 1.7;
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  .symptom-assessment {
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  .assessment-header h2 {
+    font-size: 18px;
+  }
+
+  .assessment-question p {
+    font-size: 15px;
+  }
+
+  .assessment-options button {
+    flex: 1;
+    min-width: 90px;
+  }
+}
